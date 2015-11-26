@@ -41,13 +41,41 @@
         sb.append(System.getProperty("line.separator")); // 改行は自分で書き足す必要あり
     }
     br.close();
+    String text = sb.toString();
 ```
 
 #### 文字データ（書き込み）
+```
+    String text; // このテキストを書き込む
+    FileOutputStream fos = new FileOutputStream(filePath);
+    OutputStreamWriter osw = new OutputStreamWriter(fos);
+    BufferedWriter bw = new BufferedWriter(osw);
+    bw.write(text);
+    bw.flush();
+    bw.close();
+```
 
 #### バイナリデータ（読み込み）
+```
+    ByteArrayOutputStream bout = new ByteArrayOutputStream(); // ここに読み込んだデータを格納していく
+    FileInputStream fis = new FileInputStream(filePath);
+    BufferedInputStream bis = new BufferedInputStream(fis);
+    int len;
+    byte [] buffer = new byte[1024];
+    while((len = bis.read(buffer)) > 0) {
+        bout.write(buffer, 0, len);
+    }
+    byte[] data = bout.toByteArray(); // こうしてデータを取り出す
+```
 
 #### バイナリデータ（書き込み）
+```
+    byte[] data; // このデータを書き込む
+    FileOutputStream fos = new FileOutputStream(filePath);
+    BufferedOutputStream bos = new BufferedOutputStream(fos);
+    bos.write(data);
+    bos.close();
+```
 
 ## 本体メモリとSDカード
 
