@@ -12,8 +12,42 @@
 
 
 ## ファイルI/Oの基本
-文字列・ストリームの基本的なIO、高速化（buffering）
 
+#### 文字データ（読み込み）
+* 1文字ずつ読み込む：InputStreamReader
+ * 1文字毎にOSにシステムコールを発行するため、オーバーヘッドが大きく、読み込み速度は速くない
+```
+    StringBuffer sb = new StringBuffer(); // ここに読み込んだ文字列を格納していく
+    FileInputStream fis = new FileInputStream(filePath);
+    InputStreamReader isr = new InputStreamReader(fis, "UTF-8"); // 第2引数（文字コード）は省略可
+    // 1文字ずつwhileループ
+    int ch;
+    while ((ch = isr.read()) != -1) {
+        sb.append(ch);
+    }
+    isr.close();
+```
+* 1行ずつ読み込む：BufferedReader
+ * OSにシステムコールを発行する回数が減るので、読み込み速度が向上する
+```
+    StringBuffer sb = new StringBuffer(); // ここに読み込んだ文字列を格納していく
+    FileInputStream fis = new FileInputStream(filePath);
+    InputStreamReader isr = new InputStreamReader(fis, "UTF-8"); // 第2引数（文字コード）は省略可
+    BufferedReader br = new BufferedReader(isr);
+    // 1行ずつwhileループ
+    String line;
+    while ((line = br.readLine()) != null) {
+        sb.append(line);
+        sb.append(System.getProperty("line.separator")); // 改行は自分で書き足す必要あり
+    }
+    br.close();
+```
+
+#### 文字データ（書き込み）
+
+#### バイナリデータ（読み込み）
+
+#### バイナリデータ（書き込み）
 
 ## 本体メモリとSDカード
 
