@@ -53,6 +53,16 @@
  * ギャラリーアプリに表示して欲しくない画像（キャッシュなど）をSDカードに保存する時に便利
  * 隠しファイルが見えるファイルエクスプローラーアプリもある（AndExplorerなど）
 
+
+## Key-Valueストア
+* 保存したいデータ（value）に対し、対応する一意な識別子（key）を設定し、これらをペアで保存する方式
+ * データを書き込む時は、keyとvalueをセットで渡す
+ * データを読み出す時は、keyを指定する
+* 番号札と引き換えに荷物を預けるクロークに似ている
+* Androidでは、SharedPreferencesクラスを通して提供される
+ * value：boolean（真偽値）, float（浮動小数点数）, int（整数）, long（整数）, String（文字列）
+ * key：String（文字列）
+
 ***
 
 [トップに戻る](https://github.com/rironriron/UTdroid_Lecture/wiki)
