@@ -102,12 +102,23 @@
 * 利用する直前に、SDカードにアクセス可能かどうか確かめること
  * SDカードが抜き取られているかもしれない
  * USBケーブルを接続すると、SDカードがPC側にマウントされる機種もある
+ * Android 6.0以降では、Dangerous Permissionsに指定されているため、アプリ実行時にユーザに許可を取る必要がある
 
 #### SDカードの実態
 * 最近はSDカードスロットがない端末も多い
  * 下位互換性を保つため、本体メモリの一部を「SDカード」としてマウントしてある
  * SDカードに保存したのにファイルが見つからない、という
 
+## アクセス権限
+* 本体メモリのRead/Write
+ * 特別なアクセス権限を必要としない
+* SDカードのRead
+ * Android 4.3以前 : （特別なアクセス権限を必要としない）
+ * Android 4.4以降 : AndroidManifest.xmlにREAD_EXTERNAL_STORAGE権限が必要
+ * Android 6.0以降 : AndroidManifest.xmlにREAD_EXTERNAL_STORAGE権限が必要 + アプリ実行時のユーザ許可が必要
+* SDカードのWrite
+ * Android 5.1以前 : WRITE_EXTERNAL_STORAGE権限が必要
+ * Android 6.0以降 : AndroidManifest.xmlにWRITE_EXTERNAL_STORAGE権限が必要 + アプリ実行時のユーザ許可が必要
 
 ## 隠しファイル
 * Unix系・Linux系のOSでは、ファイル名の先頭を.（ドット）にすると隠しファイルになる
