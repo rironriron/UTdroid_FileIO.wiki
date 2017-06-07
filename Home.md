@@ -4,18 +4,18 @@
 
 #### 確認すべきファイル
 * manifests/AndroidManifest.xml
- * アプリの属性情報
+    * アプリの属性情報
 * java/jp.ac.u_tokyo.t.utdroid_fileio/MainActivity.java
- * ロジック
+    * ロジック
 * res/layout/activity_main.xml
- * 画面レイアウト
+    * 画面レイアウト
 
 
 ## ファイルI/Oの基本
 
 #### 文字データ（読み込み）
 * 1文字ずつ読み込む：InputStreamReader
- * 1文字毎にOSにシステムコールを発行するため、オーバーヘッドが大きく、読み込み速度は速くない
+    * 1文字毎にOSにシステムコールを発行するため、オーバーヘッドが大きく、読み込み速度は速くない
 ```
     StringBuffer sb = new StringBuffer(); // ここに読み込んだ文字列を格納していく
     FileInputStream fis = new FileInputStream(filePath);
@@ -28,7 +28,7 @@
     isr.close();
 ```
 * 1行ずつ読み込む：BufferedReader
- * OSにシステムコールを発行する回数が減るので、読み込み速度が向上する
+    * OSにシステムコールを発行する回数が減るので、読み込み速度が向上する
 ```
     StringBuffer sb = new StringBuffer(); // ここに読み込んだ文字列を格納していく
     FileInputStream fis = new FileInputStream(filePath);
@@ -82,60 +82,60 @@
 
 #### 利用可能なディレクトリ
 * 本体メモリ（アプリ別の領域）
- * /data/data/{PackageName}/
- * Context.getFilesDir() で取得可能
- * 他のアプリからはアクセスできない
- * アプリをアンインストールすると自動的に消去される
+    * /data/data/{PackageName}/
+    * Context.getFilesDir() で取得可能
+    * 他のアプリからはアクセスできない
+    * アプリをアンインストールすると自動的に消去される
 
 * SDカード（アプリ別の領域）
- * /sdcard/Android/data/{PackageName}/files/
- * Context.getExternalFilesDirs() で取得可能
- * READ_EXTERNAL_STORAGE権限を持つ全てのアプリからアクセス可能
- * アプリをアンインストールすると自動的に消去される
+    * /sdcard/Android/data/{PackageName}/files/
+    * Context.getExternalFilesDirs() で取得可能
+    * READ_EXTERNAL_STORAGE権限を持つ全てのアプリからアクセス可能
+    * アプリをアンインストールすると自動的に消去される
 
 * SDカード（共有の領域）
- * /sdcard/
- * Environment.getExternalStorageDirectory() で取得可能
- * READ_EXTERNAL_STORAGE権限を持つ全てのアプリからアクセス可能
- * アプリをアンインストールしてもデータは残る
+    * /sdcard/
+    * Environment.getExternalStorageDirectory() で取得可能
+    * READ_EXTERNAL_STORAGE権限を持つ全てのアプリからアクセス可能
+    * アプリをアンインストールしてもデータは残る
 
 #### SDカードを利用する際の注意
 * 利用する直前に、SDカードにアクセス可能かどうか確かめること
- * SDカードが抜き取られているかもしれない
- * USBケーブルを接続すると、SDカードがPC側にマウントされる機種もある
- * Android 6.0以降では、Dangerous Permissionsに指定されているため、アプリ実行時にユーザに許可を取る必要がある
+    * SDカードが抜き取られているかもしれない
+    * USBケーブルを接続すると、SDカードがPC側にマウントされる機種もある
+    * Android 6.0以降では、Dangerous Permissionsに指定されているため、アプリ実行時にユーザに許可を取る必要がある
 
 #### SDカードの実態
 * 最近はSDカードスロットがない端末も多い
- * 下位互換性を保つため、本体メモリの一部を「SDカード」としてマウントしてある
- * SDカードに保存したのにファイルが見つからない、という
+    * 下位互換性を保つため、本体メモリの一部を「SDカード」としてマウントしてある
+    * SDカードに保存したのにファイルが見つからない、という
 
 ## アクセス権限
 * 本体メモリのRead/Write
- * 特別なアクセス権限を必要としない
+    * 特別なアクセス権限を必要としない
 * SDカードのRead
- * Android 4.3以前 : （特別なアクセス権限を必要としない）
- * Android 4.4以降 : AndroidManifest.xmlにREAD_EXTERNAL_STORAGE権限が必要
- * Android 6.0以降 : AndroidManifest.xmlにREAD_EXTERNAL_STORAGE権限が必要 + アプリ実行時のユーザ許可が必要
+    * Android 4.3以前 : （特別なアクセス権限を必要としない）
+    * Android 4.4以降 : AndroidManifest.xmlにREAD_EXTERNAL_STORAGE権限が必要
+    * Android 6.0以降 : AndroidManifest.xmlにREAD_EXTERNAL_STORAGE権限が必要 + アプリ実行時のユーザ許可が必要
 * SDカードのWrite
- * Android 5.1以前 : WRITE_EXTERNAL_STORAGE権限が必要
- * Android 6.0以降 : AndroidManifest.xmlにWRITE_EXTERNAL_STORAGE権限が必要 + アプリ実行時のユーザ許可が必要
+    * Android 5.1以前 : WRITE_EXTERNAL_STORAGE権限が必要
+    * Android 6.0以降 : AndroidManifest.xmlにWRITE_EXTERNAL_STORAGE権限が必要 + アプリ実行時のユーザ許可が必要
 
 ## 隠しファイル
 * Unix系・Linux系のOSでは、ファイル名の先頭を.（ドット）にすると隠しファイルになる
- * フォルダーについても同様
- * ギャラリーアプリに表示して欲しくない画像（キャッシュなど）をSDカードに保存する時に便利
- * 隠しファイルが見えるファイルエクスプローラーアプリもある（AndExplorerなど）
+    * フォルダーについても同様
+    * ギャラリーアプリに表示して欲しくない画像（キャッシュなど）をSDカードに保存する時に便利
+    * 隠しファイルが見えるファイルエクスプローラーアプリもある（AndExplorerなど）
 
 
 ## Key-Valueストア
 * 保存したいデータ（value）に対し、対応する一意な識別子（key）を設定し、これらをペアで保存する方式
- * データを書き込む時は、keyとvalueをセットで渡す
- * データを読み出す時は、keyを指定する
+    * データを書き込む時は、keyとvalueをセットで渡す
+    * データを読み出す時は、keyを指定する
 * 番号札と引き換えに荷物を預けるクロークに似ている
 * Androidでは、SharedPreferencesクラスを通して提供される
- * value：boolean（真偽値）, float（浮動小数点数）, int（整数）, long（整数）, String（文字列）
- * key：String（文字列）
+    * value：boolean（真偽値）, float（浮動小数点数）, int（整数）, long（整数）, String（文字列）
+    * key：String（文字列）
 
 ***
 
